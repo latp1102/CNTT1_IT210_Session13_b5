@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form action="/prescriptions/search">
+    <input name="keyword" placeholder="Patient Code"/>
+    <button>Search</button>
+</form>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Patient Code</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="p : ${list}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.patientCode}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
